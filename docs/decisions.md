@@ -117,3 +117,11 @@ npm run build
 That gives the assessment a clear quality baseline. A reviewer can quickly verify formatting, lint rules, TypeScript validity, and production build health.
 
 The project currently uses `.eslintrc.json` instead of ESLint flat config because the flat config caused compatibility issues during `next build` in this setup. The simpler configuration is less trendy, but it is more stable for this repository right now.
+
+## Light / Dark Theme
+
+Theming is driven by CSS variables toggled with a `dark` class on `<html>` (Tailwind `darkMode: 'class'`), not by `dark:` variants on every element.
+
+`surface`, `ink` (foreground, with `soft`/`muted`/`subtle` steps), `success-fg` and `danger-fg` are Tailwind tokens backed by variables in `app/globals.css`. Components use `text-ink`, `bg-ink/5`, `border-ink/10` where they used `text-white`, `bg-white/5`, `border-white/10`, so dark mode looks exactly as before and light mode inherits the same structure. `dark:` variants are only used for one-off status colours (toasts, amber/emerald indicators).
+
+The initial theme is the stored choice, otherwise the system preference. An inline script in `app/layout.tsx` applies it before first paint to avoid a flash; `providers/theme-provider.tsx` owns state and persistence (`localStorage`, key `blockestate-theme`). I did not add `next-themes` since the need is two themes and a toggle.

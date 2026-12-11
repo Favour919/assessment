@@ -1,43 +1,48 @@
-'use client'
+"use client";
 
-import React, { useState } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { SignInModal } from '@/components/auth/sign-in-modal'
-import { AuthActions } from '@/components/navigation/auth-actions'
-import { MobileNavigation } from '@/components/navigation/mobile-navigation'
-import { NavigationLinks } from '@/components/navigation/navigation-links'
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { SignInModal } from "@/components/auth/sign-in-modal";
+import { AuthActions } from "@/components/navigation/auth-actions";
+import { MobileNavigation } from "@/components/navigation/mobile-navigation";
+import { ThemeToggle } from "@/components/navigation/theme-toggle";
+import { NavigationLinks } from "@/components/navigation/navigation-links";
 
 export function Navbar() {
-  const [isSignInOpen, setIsSignInOpen] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const pathname = usePathname()
+  const [isSignInOpen, setIsSignInOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   function openSignIn() {
-    setIsSignInOpen(true)
+    setIsSignInOpen(true);
   }
 
   function closeMobileMenu() {
-    setIsMobileMenuOpen(false)
+    setIsMobileMenuOpen(false);
   }
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-surface-base/55 backdrop-blur-xl">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-ink/5 bg-surface-base/55 backdrop-blur-xl">
       <div className="mx-auto max-w-[92rem] px-6 sm:px-10 lg:px-14 xl:px-20">
         <div className="flex h-[68px] items-center justify-between md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
           <Link
             href="/"
             aria-label="BlockEstate home"
-            className="text-[22px] font-semibold tracking-tight text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
+            className="text-[22px] font-semibold tracking-tight text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink/40"
           >
-            Block<span className="font-display italic font-medium text-brand">Estate</span>
+            Block
+            <span className="font-display italic font-medium text-brand">
+              Estate
+            </span>
           </Link>
 
           <div className="hidden md:flex items-center gap-7">
             <NavigationLinks pathname={pathname} />
           </div>
 
-          <div className="hidden justify-self-end md:block">
+          <div className="hidden items-center gap-3 justify-self-end md:flex">
+            <ThemeToggle />
             <AuthActions onSignIn={openSignIn} />
           </div>
 
@@ -51,7 +56,10 @@ export function Navbar() {
         </div>
       </div>
 
-      <SignInModal isOpen={isSignInOpen} onClose={() => setIsSignInOpen(false)} />
+      <SignInModal
+        isOpen={isSignInOpen}
+        onClose={() => setIsSignInOpen(false)}
+      />
     </nav>
-  )
+  );
 }
